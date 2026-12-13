@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">VibeChat</string>
+    <string name="tagline_welcome">Real-time connections, vibrant conversations</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="sign_in_subtitle">Sign in securely to create your profile, discover people, and start chatting live.</string>
+    <string name="nav_discover">Discover</string>
+    <string name="nav_chats">Chats</string>
+    <string name="nav_profile">Profile</string>
+    <string name="discover_title">People Online</string>
+    <string name="discover_search_hint">Search by name or vibe…</string>
+    <string name="profile_setup_title">Create Your Profile</string>
+    <string name="profile_edit_title">Edit Profile</string>
+    <string name="profile_save_cta">Save &amp; Go Live</string>
+    <string name="chat_input_hint">Type a message…</string>
+    <string name="report_user">Report User</string>
+    <string name="block_user">Block User</string>
+    <string name="unblock_user">Unblock User</string>
+    <string name="sign_out">Sign Out</string>
+</resources>

@@ -1,0 +1,237 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public discovery profile for a VibeChat user (no PII such as email or phone).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the profile owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public display name (2 to 40 characters)."
+        },
+        "age": {
+          "type": "integer",
+          "description": "User age (18 to 99)."
+        },
+        "bio": {
+          "type": "string",
+          "description": "Short intro bio (0 to 160 characters)."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Optional Google profile photo URL."
+        },
+        "photoData": {
+          "type": "string",
+          "description": "Optional compressed JPEG Base64 avatar thumbnail selected via Android Photo Picker."
+        },
+        "discoverable": {
+          "type": "boolean",
+          "description": "Whether this user is visible in the home discovery feed."
+        },
+        "onlineStatus": {
+          "type": "string",
+          "enum": ["ONLINE", "CHATTING", "AWAY"],
+          "description": "Current presence badge shown on discovery cards."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "age",
+        "bio",
+        "discoverable",
+        "onlineStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BlockedUser": {
+      "title": "BlockedUser",
+      "description": "Record of a user blocked by the owner.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the user who created the block."
+        },
+        "blockedUserId": {
+          "type": "string",
+          "description": "UID of the blocked user."
+        },
+        "blockedName": {
+          "type": "string",
+          "description": "Display name snapshot of the blocked user."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when blocked (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "blockedUserId", "blockedName", "createdAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "1-to-1 text chat room metadata between two participants.",
+      "type": "object",
+      "properties": {
+        "participantUids": {
+          "type": "array",
+          "description": "Exactly 2 distinct participant UIDs."
+        },
+        "participantNames": {
+          "type": "object",
+          "description": "Map of UID to displayName for the 2 participants."
+        },
+        "lastMessage": {
+          "type": "string",
+          "description": "Preview of the most recent message."
+        },
+        "lastSenderId": {
+          "type": "string",
+          "description": "UID of the sender of the last message."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of chat creation (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest activity (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "participantUids",
+        "participantNames",
+        "lastMessage",
+        "lastSenderId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time text message inside a 1-to-1 chat.",
+      "type": "object",
+      "properties": {
+        "chatId": {
+          "type": "string",
+          "description": "Parent chat document ID."
+        },
+        "senderId": {
+          "type": "string",
+          "description": "UID of the message sender."
+        },
+        "senderName": {
+          "type": "string",
+          "description": "Display name of the message sender."
+        },
+        "participantUids": {
+          "type": "array",
+          "description": "Denormalized participant UIDs from parent ChatThread."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message body (1 to 1000 characters)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of message creation (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "chatId",
+        "senderId",
+        "senderName",
+        "participantUids",
+        "text",
+        "createdAt"
+      ]
+    },
+    "UserReport": {
+      "title": "UserReport",
+      "description": "Immutable safety report submitted by a user.",
+      "type": "object",
+      "properties": {
+        "reporterId": {
+          "type": "string",
+          "description": "UID of the reporting user."
+        },
+        "reportedUserId": {
+          "type": "string",
+          "description": "UID of the reported user."
+        },
+        "reportedUserName": {
+          "type": "string",
+          "description": "Display name of the reported user."
+        },
+        "reason": {
+          "type": "string",
+          "enum": ["SPAM", "HARASSMENT", "INAPPROPRIATE_CONTENT", "FAKE_PROFILE", "OTHER"],
+          "description": "Report reason category."
+        },
+        "details": {
+          "type": "string",
+          "description": "Optional additional details (0 to 300 characters)."
+        },
+        "chatId": {
+          "type": "string",
+          "description": "Optional chat ID where the incident occurred."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of report submission (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "reporterId",
+        "reportedUserId",
+        "reportedUserName",
+        "reason",
+        "details",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/profiles/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public discovery profiles visible when discoverable == true."
+    },
+    "/users/{userId}/blocked/{blockedUserId}": {
+      "schema": { "$ref": "#/entities/BlockedUser" },
+      "description": "Owner-isolated list of blocked user IDs."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "1-to-1 chat threads keyed by sorted participant UIDs."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a 1-to-1 chat thread."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/UserReport" },
+      "description": "User safety reports scoped to the reporter."
+    }
+  }
+}

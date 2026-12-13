@@ -1,0 +1,6 @@
+{
+  "name": "VibeChat",
+  "description": "A modern purple-themed social discovery and real-time text chat app with Firebase Authentication, user profiles, and safety controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
